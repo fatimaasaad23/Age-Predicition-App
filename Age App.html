@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Prediction</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #14c3b4, #240b36);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #fff;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 15px;
+      width: 400px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease-in;
+    }
+    h1 {
+      margin-bottom: 15px;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      border: none;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    button {
+      background: #045699;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s;
+    }
+    button:hover {
+      background: #00b0e6;
+      transform: translateY(-2px);
+    }
+    p {
+      margin-top: 20px;
+      font-size: 18px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.5s ease-in-out;
+    }
+    p.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9);}
+      to { opacity: 1; transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎂 Age Prediction</h1>
+    <input type="text" id="nameInput" placeholder="Enter a name">
+    <br>
+    <button id="ageBtn">Predict Age</button>
+    <p id="ageResult">Enter a name to predict age.</p>
+  </div>
+
+  <script>
+    document.getElementById("ageBtn").addEventListener("click", () => {
+      const name = document.getElementById("nameInput").value;
+      const ageResult = document.getElementById("ageResult");
+
+      if (name.trim() === "") {
+        ageResult.innerText = "⚠️ Please enter a name.";
+        ageResult.classList.add("show");
+        return;
+      }
+
+      fetch(`https://api.agify.io/?name=${encodeURIComponent(name)}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data.age === null) {
+            ageResult.innerText = `👤 Name: ${data.name} | 😅 Sorry, no prediction available for this name.`;
+          } else {
+            ageResult.innerText = `👤 Name: ${data.name} | 🎂 Predicted Age: ${data.age}`;
+          }
+          ageResult.classList.add("show");
+        })
+        .catch(err => console.error(err));
+    });
+  </script>
+</body>
+</html>
